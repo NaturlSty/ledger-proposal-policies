@@ -1,0 +1,26 @@
+{
+  "output_dir": "results_revision/phase4/direct_threshold",
+  "base": {
+    "seeds": [0,1,2,3,4,5,6,7,8,9],
+    "num_episodes": 30,
+    "num_steps_per_episode": 50,
+    "transaction_rate": 3,
+    "adaptive_enabled": true,
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "policy_mode": "ippo",
+    "learning_reward_mode": "proposed",
+    "proposer_semantics": "M1",
+    "diagnostics_enabled": false,
+    "metric_version": "2.2"
+  },
+  "conditions": [
+    {"id":"n5_tau2", "node_counts":[5], "proposal_threshold":2},
+    {"id":"n5_tau3", "node_counts":[5], "proposal_threshold":3},
+    {"id":"n5_tau4", "node_counts":[5], "proposal_threshold":4},
+    {"id":"n20_tau4", "node_counts":[20], "proposal_threshold":4},
+    {"id":"n20_tau5", "node_counts":[20], "proposal_threshold":5},
+    {"id":"n20_tau6", "node_counts":[20], "proposal_threshold":6},
+    {"id":"n20_tau8", "node_counts":[20], "proposal_threshold":8}
+  ]
+}

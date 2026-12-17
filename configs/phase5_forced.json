@@ -1,0 +1,16 @@
+{
+  "output_dir": "results_revision/phase5/forced",
+  "base": {
+    "seeds": [0,1,2,3,4], "node_counts": [5,20],
+    "num_episodes": 30, "num_steps_per_episode": 50, "transaction_rate": 3,
+    "adaptive_enabled": true, "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism", "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1", "policy_mode": "ippo",
+    "learning_reward_mode": "proposed", "diagnostics_enabled": false,
+    "metric_version": "2.3"
+  },
+  "conditions": [
+    {"id":"forced_on", "forced_proposals_enabled":true},
+    {"id":"forced_off", "forced_proposals_enabled":false}
+  ]
+}

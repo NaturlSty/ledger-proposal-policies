@@ -1,0 +1,33 @@
+{
+  "output_dir": "results_revision/phase10/local_baseline",
+  "base": {
+    "seeds": [0,1,2,3,4,5,6,7,8,9],
+    "node_counts": [5,20],
+    "num_episodes": 30,
+    "num_steps_per_episode": 50,
+    "transaction_rate": 3,
+    "uniform_receive_probability": 0.95,
+    "network_profile": "N0_homogeneous_good",
+    "adaptive_enabled": true,
+    "base_reward": 20,
+    "base_penalty": 2,
+    "inactivity_threshold": 10,
+    "decay_factor": 0.8,
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1",
+    "proposer_weighting": "F0",
+    "forced_proposals_enabled": true,
+    "learning_reward_mode": "proposed",
+    "use_enhanced_state": false,
+    "diagnostics_enabled": false,
+    "metric_version": "2.3",
+    "code_version": "phase10"
+  },
+  "conditions": [
+    {"id": "H_local_rand", "policy_mode": "h_local_rand"},
+    {"id": "B3_IPPO_structured_learning_reward", "policy_mode": "ippo"},
+    {"id": "B4_MAPPO_structured_learning_reward", "policy_mode": "mappo"}
+  ]
+}

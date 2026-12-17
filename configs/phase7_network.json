@@ -1,0 +1,61 @@
+{
+  "output_dir": "results_revision/phase7/network",
+  "base": {
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "node_counts": [20],
+    "num_episodes": 30,
+    "num_steps_per_episode": 50,
+    "transaction_rate": 3,
+    "uniform_receive_probability": 0.95,
+    "heterogeneous_receive_levels": [0.95, 0.90, 0.80, 0.70, 0.60],
+    "adaptive_enabled": true,
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1",
+    "proposer_weighting": "F0",
+    "forced_proposals_enabled": true,
+    "learning_reward_mode": "proposed",
+    "use_enhanced_state": false,
+    "diagnostics_enabled": false,
+    "metric_version": "2.3"
+  },
+  "conditions": [
+    {"id": "N0_B1", "network_profile": "N0_homogeneous_good", "policy_mode": "heuristic"},
+    {"id": "N0_B3", "network_profile": "N0_homogeneous_good", "policy_mode": "ippo"},
+    {"id": "N0_B4", "network_profile": "N0_homogeneous_good", "policy_mode": "mappo"},
+    {"id": "N1_B1", "network_profile": "N1_heterogeneous_static", "policy_mode": "heuristic"},
+    {"id": "N1_B3", "network_profile": "N1_heterogeneous_static", "policy_mode": "ippo"},
+    {"id": "N1_B4", "network_profile": "N1_heterogeneous_static", "policy_mode": "mappo"},
+    {
+      "id": "N2_B1",
+      "network_profile": "N2_bursty_regime",
+      "policy_mode": "heuristic",
+      "episode_schedule": {"segments": [
+        {"id": "normal_pre", "start_episode": 0, "end_episode": 9, "transaction_rate": 3, "receive_probability": 0.95},
+        {"id": "outage", "start_episode": 10, "end_episode": 19, "transaction_rate": 3, "receive_probability": 0.50},
+        {"id": "normal_recovery", "start_episode": 20, "end_episode": 29, "transaction_rate": 3, "receive_probability": 0.95}
+      ]}
+    },
+    {
+      "id": "N2_B3",
+      "network_profile": "N2_bursty_regime",
+      "policy_mode": "ippo",
+      "episode_schedule": {"segments": [
+        {"id": "normal_pre", "start_episode": 0, "end_episode": 9, "transaction_rate": 3, "receive_probability": 0.95},
+        {"id": "outage", "start_episode": 10, "end_episode": 19, "transaction_rate": 3, "receive_probability": 0.50},
+        {"id": "normal_recovery", "start_episode": 20, "end_episode": 29, "transaction_rate": 3, "receive_probability": 0.95}
+      ]}
+    },
+    {
+      "id": "N2_B4",
+      "network_profile": "N2_bursty_regime",
+      "policy_mode": "mappo",
+      "episode_schedule": {"segments": [
+        {"id": "normal_pre", "start_episode": 0, "end_episode": 9, "transaction_rate": 3, "receive_probability": 0.95},
+        {"id": "outage", "start_episode": 10, "end_episode": 19, "transaction_rate": 3, "receive_probability": 0.50},
+        {"id": "normal_recovery", "start_episode": 20, "end_episode": 29, "transaction_rate": 3, "receive_probability": 0.95}
+      ]}
+    }
+  ]
+}

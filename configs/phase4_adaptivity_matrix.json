@@ -1,0 +1,29 @@
+{
+  "output_dir": "results_revision/phase4/adaptivity",
+  "base": {
+    "seeds": [0,1,2,3,4,5,6,7,8,9],
+    "node_counts": [5,20],
+    "num_episodes": 30,
+    "num_steps_per_episode": 50,
+    "transaction_rate": 3,
+    "uniform_receive_probability": 0.95,
+    "adaptive_enabled": true,
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1",
+    "diagnostics_enabled": false,
+    "metric_version": "2.2"
+  },
+  "conditions": [
+    {"id":"S1_B1", "policy_mode":"heuristic", "learning_reward_mode":"proposed", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.95}}},
+    {"id":"S1_B2", "policy_mode":"ippo", "learning_reward_mode":"simple_sparse", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.95}}},
+    {"id":"S1_B3", "policy_mode":"ippo", "learning_reward_mode":"proposed", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.95}}},
+    {"id":"S2_B1", "policy_mode":"heuristic", "learning_reward_mode":"proposed", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":3,"receive_probability":0.50}}},
+    {"id":"S2_B2", "policy_mode":"ippo", "learning_reward_mode":"simple_sparse", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":3,"receive_probability":0.50}}},
+    {"id":"S2_B3", "policy_mode":"ippo", "learning_reward_mode":"proposed", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":3,"receive_probability":0.50}}},
+    {"id":"S3_B1", "policy_mode":"heuristic", "learning_reward_mode":"proposed", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.50}}},
+    {"id":"S3_B2", "policy_mode":"ippo", "learning_reward_mode":"simple_sparse", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.50}}},
+    {"id":"S3_B3", "policy_mode":"ippo", "learning_reward_mode":"proposed", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.50}}}
+  ]
+}

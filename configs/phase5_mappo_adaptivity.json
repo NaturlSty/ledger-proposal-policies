@@ -1,0 +1,17 @@
+{
+  "output_dir": "results_revision/phase5/mappo_adaptivity",
+  "base": {
+    "seeds": [0,1,2,3,4,5,6,7,8,9], "node_counts": [5,20],
+    "num_episodes": 30, "num_steps_per_episode": 50, "transaction_rate": 3,
+    "uniform_receive_probability": 0.95, "adaptive_enabled": true,
+    "controller_version": "Controller-V1-fixed", "controller_success_signal": "mechanism",
+    "proposal_threshold_alpha": 0.3333333333333333, "proposer_semantics": "M1",
+    "policy_mode": "mappo", "learning_reward_mode": "proposed",
+    "diagnostics_enabled": false, "metric_version": "2.3"
+  },
+  "conditions": [
+    {"id":"S1_B4", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.95}}},
+    {"id":"S2_B4", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":3,"receive_probability":0.50}}},
+    {"id":"S3_B4", "episode_schedule":{"shift_episode":15,"pre":{"transaction_rate":3,"receive_probability":0.95},"post":{"transaction_rate":12,"receive_probability":0.50}}}
+  ]
+}

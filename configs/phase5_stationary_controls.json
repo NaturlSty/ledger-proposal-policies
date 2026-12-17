@@ -1,0 +1,15 @@
+{
+  "output_dir": "results_revision/phase5/stationary_controls",
+  "base": {
+    "seeds": [0,1,2,3,4,5,6,7,8,9], "node_counts": [5,20],
+    "num_episodes": 30, "num_steps_per_episode": 50, "transaction_rate": 3,
+    "adaptive_enabled": true, "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism", "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1", "proposer_weighting": "F0",
+    "diagnostics_enabled": false, "metric_version": "2.3"
+  },
+  "conditions": [
+    {"id":"B1_heuristic", "policy_mode":"heuristic", "learning_reward_mode":"proposed"},
+    {"id":"B2_IPPO_simple", "policy_mode":"ippo", "learning_reward_mode":"simple_sparse"}
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "manifest": {
+    "config": {
+      "version": "postreview-controls-1",
+      "output": "results_revision/postreview_controls_v1",
+      "development_seeds": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "evaluation_seeds": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "steps": 50,
+      "episodes": 30,
+      "stationary_n": [
+        5,
+        20
+      ],
+      "shift_n": 20,
+      "learners": [
+        "ippo",
+        "mappo"
+      ],
+      "warmup_episodes": 15,
+      "window": 5,
+      "good": 0.95,
+      "poor": 0.5,
+      "heuristics": [
+        {
+          "id": "p1",
+          "c": 1
+        },
+        {
+          "id": "p2",
+          "c": 2
+        },
+        {
+          "id": "p3",
+          "c": 3
+        },
+        {
+          "id": "queue",
+          "c": 1,
+          "max_c": 4
+        },
+        {
+          "id": "role_low",
+          "priority": 1,
+          "fallback_c": 0.5
+        },
+        {
+          "id": "role_high",
+          "priority": 2,
+          "fallback_c": 1
+        }
+      ],
+      "stationary_source": "configs/phase10_local_baseline.json",
+      "dynamic_source": "configs/phase10_controller_sanity.json",
+      "bootstrap_samples": 20000,
+      "bootstrap_seed": 417,
+      "recovery_fraction": 0.9,
+      "recovery_streak": 3,
+      "phase": "stationary",
+      "method": "mappo",
+      "effective_source": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "node_counts": [
+          5,
+          20
+        ],
+        "num_episodes": 30,
+        "num_steps_per_episode": 50,
+        "transaction_rate": 3,
+        "uniform_receive_probability": 0.95,
+        "network_profile": "N0_homogeneous_good",
+        "adaptive_enabled": true,
+        "base_reward": 20,
+        "base_penalty": 2,
+        "inactivity_threshold": 10,
+        "decay_factor": 0.8,
+        "controller_version": "Controller-V1-fixed",
+        "controller_success_signal": "mechanism",
+        "proposal_threshold_alpha": 0.3333333333333333,
+        "proposer_semantics": "M1",
+        "proposer_weighting": "F0",
+        "forced_proposals_enabled": true,
+        "learning_reward_mode": "proposed",
+        "use_enhanced_state": false,
+        "diagnostics_enabled": false,
+        "metric_version": "2.3",
+        "code_version": "phase10"
+      },
+      "adaptive_enabled": true,
+      "freeze_sha256": "271ea3880645c890e0e75f4824416918dea85fcea225a98fc2189bf99afc93c8"
+    },
+    "seed": 104,
+    "n": 5,
+    "episodes": 30,
+    "steps": 50,
+    "metric_version": "2.3",
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "code_version": "postreview-controls-1"
+  },
+  "rows": [
+    {
+      "finalized_block_success_rate": 0.48,
+      "canonical_tx_per_round": 1.1,
+      "normalized_replica_divergence": 0.032146053235587474,
+      "tip_disagreement_prevalence": 0.244,
+      "threshold_violation_probability": 0.22,
+      "forced_proposer_frequency": 0.08,
+      "voluntary_proposer_count": 1.06,
+      "node_selected_counts": [
+        10,
+        3,
+        4,
+        11,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.64,
+      "canonical_tx_per_round": 1.54,
+      "normalized_replica_divergence": 0.02070097192303262,
+      "tip_disagreement_prevalence": 0.22799999999999992,
+      "threshold_violation_probability": 0.1,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.86,
+      "node_selected_counts": [
+        3,
+        2,
+        1,
+        28,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.54,
+      "canonical_tx_per_round": 1.38,
+      "normalized_replica_divergence": 0.016680336816929896,
+      "tip_disagreement_prevalence": 0.18000000000000005,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.76,
+      "node_selected_counts": [
+        2,
+        1,
+        3,
+        24,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.74,
+      "canonical_tx_per_round": 1.46,
+      "normalized_replica_divergence": 0.020422984673620713,
+      "tip_disagreement_prevalence": 0.22399999999999998,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.16,
+      "voluntary_proposer_count": 0.96,
+      "node_selected_counts": [
+        2,
+        2,
+        2,
+        33,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.66,
+      "canonical_tx_per_round": 1.3,
+      "normalized_replica_divergence": 0.01401881842693841,
+      "tip_disagreement_prevalence": 0.22000000000000003,
+      "threshold_violation_probability": 0.08,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.88,
+      "node_selected_counts": [
+        2,
+        1,
+        2,
+        29,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.74,
+      "canonical_tx_per_round": 1.68,
+      "normalized_replica_divergence": 0.009571968519814955,
+      "tip_disagreement_prevalence": 0.18400000000000005,
+      "threshold_violation_probability": 0.02,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.84,
+      "node_selected_counts": [
+        2,
+        3,
+        3,
+        32,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.58,
+      "canonical_tx_per_round": 1.38,
+      "normalized_replica_divergence": 0.016910780654513693,
+      "tip_disagreement_prevalence": 0.2,
+      "threshold_violation_probability": 0.1,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.88,
+      "node_selected_counts": [
+        3,
+        3,
+        2,
+        25,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.66,
+      "canonical_tx_per_round": 1.2,
+      "normalized_replica_divergence": 0.012423036857516154,
+      "tip_disagreement_prevalence": 0.20800000000000002,
+      "threshold_violation_probability": 0.1,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.96,
+      "node_selected_counts": [
+        2,
+        2,
+        2,
+        31,
+        1
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.66,
+      "canonical_tx_per_round": 1.2,
+      "normalized_replica_divergence": 0.00933647346647265,
+      "tip_disagreement_prevalence": 0.16400000000000006,
+      "threshold_violation_probability": 0.08,
+      "forced_proposer_frequency": 0.1,
+      "voluntary_proposer_count": 0.84,
+      "node_selected_counts": [
+        1,
+        2,
+        0,
+        31,
+        1
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.54,
+      "canonical_tx_per_round": 1.34,
+      "normalized_replica_divergence": 0.025996709912433417,
+      "tip_disagreement_prevalence": 0.212,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.8,
+      "node_selected_counts": [
+        2,
+        2,
+        5,
+        23,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.68,
+      "canonical_tx_per_round": 1.28,
+      "normalized_replica_divergence": 0.025361880418266657,
+      "tip_disagreement_prevalence": 0.24799999999999994,
+      "threshold_violation_probability": 0.08,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.98,
+      "node_selected_counts": [
+        4,
+        3,
+        1,
+        31,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.68,
+      "canonical_tx_per_round": 1.68,
+      "normalized_replica_divergence": 0.013530365884755225,
+      "tip_disagreement_prevalence": 0.16800000000000007,
+      "threshold_violation_probability": 0.02,
+      "forced_proposer_frequency": 0.16,
+      "voluntary_proposer_count": 0.74,
+      "node_selected_counts": [
+        2,
+        2,
+        3,
+        29,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.7,
+      "canonical_tx_per_round": 1.58,
+      "normalized_replica_divergence": 0.009953204166858812,
+      "tip_disagreement_prevalence": 0.18400000000000005,
+      "threshold_violation_probability": 0.0,
+      "forced_proposer_frequency": 0.2,
+      "voluntary_proposer_count": 0.74,
+      "node_selected_counts": [
+        3,
+        3,
+        2,
+        31,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.64,
+      "canonical_tx_per_round": 1.36,
+      "normalized_replica_divergence": 0.02761267485182024,
+      "tip_disagreement_prevalence": 0.22,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.84,
+      "node_selected_counts": [
+        1,
+        2,
+        2,
+        31,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.68,
+      "canonical_tx_per_round": 1.22,
+      "normalized_replica_divergence": 0.032184147578007666,
+      "tip_disagreement_prevalence": 0.23999999999999996,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.92,
+      "node_selected_counts": [
+        2,
+        2,
+        2,
+        31,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.52,
+      "canonical_tx_per_round": 0.88,
+      "normalized_replica_divergence": 0.03085377936566655,
+      "tip_disagreement_prevalence": 0.196,
+      "threshold_violation_probability": 0.1,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.82,
+      "node_selected_counts": [
+        1,
+        2,
+        2,
+        26,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.64,
+      "canonical_tx_per_round": 0.8,
+      "normalized_replica_divergence": 0.04371120210387153,
+      "tip_disagreement_prevalence": 0.24399999999999994,
+      "threshold_violation_probability": 0.14,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 1.02,
+      "node_selected_counts": [
+        1,
+        1,
+        2,
+        32,
+        1
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.74,
+      "canonical_tx_per_round": 1.52,
+      "normalized_replica_divergence": 0.014666794726976778,
+      "tip_disagreement_prevalence": 0.22399999999999998,
+      "threshold_violation_probability": 0.12,
+      "forced_proposer_frequency": 0.16,
+      "voluntary_proposer_count": 0.98,
+      "node_selected_counts": [
+        2,
+        2,
+        2,
+        33,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.6,
+      "canonical_tx_per_round": 1.14,
+      "normalized_replica_divergence": 0.02259781651029087,
+      "tip_disagreement_prevalence": 0.24000000000000005,
+      "threshold_violation_probability": 0.14,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.96,
+      "node_selected_counts": [
+        1,
+        3,
+        3,
+        28,
+        1
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.68,
+      "canonical_tx_per_round": 1.56,
+      "normalized_replica_divergence": 0.017013162067087834,
+      "tip_disagreement_prevalence": 0.21199999999999997,
+      "threshold_violation_probability": 0.04,
+      "forced_proposer_frequency": 0.16,
+      "voluntary_proposer_count": 0.88,
+      "node_selected_counts": [
+        3,
+        2,
+        2,
+        31,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.56,
+      "canonical_tx_per_round": 0.86,
+      "normalized_replica_divergence": 0.01849668013395298,
+      "tip_disagreement_prevalence": 0.22000000000000003,
+      "threshold_violation_probability": 0.1,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.86,
+      "node_selected_counts": [
+        1,
+        3,
+        2,
+        27,
+        1
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.64,
+      "canonical_tx_per_round": 0.9,
+      "normalized_replica_divergence": 0.01421228874206373,
+      "tip_disagreement_prevalence": 0.18799999999999997,
+      "threshold_violation_probability": 0.08,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.88,
+      "node_selected_counts": [
+        3,
+        1,
+        1,
+        30,
+        1
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.66,
+      "canonical_tx_per_round": 0.78,
+      "normalized_replica_divergence": 0.019064182313367484,
+      "tip_disagreement_prevalence": 0.21999999999999997,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.92,
+      "node_selected_counts": [
+        2,
+        3,
+        1,
+        32,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.62,
+      "canonical_tx_per_round": 1.1,
+      "normalized_replica_divergence": 0.02070557782992207,
+      "tip_disagreement_prevalence": 0.23199999999999993,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.82,
+      "node_selected_counts": [
+        1,
+        0,
+        1,
+        31,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.62,
+      "canonical_tx_per_round": 1.12,
+      "normalized_replica_divergence": 0.010398739636219354,
+      "tip_disagreement_prevalence": 0.17600000000000005,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.84,
+      "node_selected_counts": [
+        2,
+        3,
+        2,
+        29,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.54,
+      "canonical_tx_per_round": 1.08,
+      "normalized_replica_divergence": 0.016672178613477574,
+      "tip_disagreement_prevalence": 0.192,
+      "threshold_violation_probability": 0.12,
+      "forced_proposer_frequency": 0.16,
+      "voluntary_proposer_count": 0.84,
+      "node_selected_counts": [
+        2,
+        2,
+        1,
+        25,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.58,
+      "canonical_tx_per_round": 1.02,
+      "normalized_replica_divergence": 0.02219212739087029,
+      "tip_disagreement_prevalence": 0.19600000000000006,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.14,
+      "voluntary_proposer_count": 0.82,
+      "node_selected_counts": [
+        2,
+        2,
+        2,
+        27,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.68,
+      "canonical_tx_per_round": 1.58,
+      "normalized_replica_divergence": 0.0146814348756398,
+      "tip_disagreement_prevalence": 0.18400000000000002,
+      "threshold_violation_probability": 0.06,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 0.86,
+      "node_selected_counts": [
+        2,
+        1,
+        2,
+        29,
+        3
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.64,
+      "canonical_tx_per_round": 1.12,
+      "normalized_replica_divergence": 0.017164672127437424,
+      "tip_disagreement_prevalence": 0.22000000000000008,
+      "threshold_violation_probability": 0.16,
+      "forced_proposer_frequency": 0.08,
+      "voluntary_proposer_count": 1.0,
+      "node_selected_counts": [
+        2,
+        0,
+        1,
+        29,
+        2
+      ]
+    },
+    {
+      "finalized_block_success_rate": 0.64,
+      "canonical_tx_per_round": 1.26,
+      "normalized_replica_divergence": 0.02135034317059173,
+      "tip_disagreement_prevalence": 0.24,
+      "threshold_violation_probability": 0.14,
+      "forced_proposer_frequency": 0.12,
+      "voluntary_proposer_count": 1.0,
+      "node_selected_counts": [
+        2,
+        1,
+        1,
+        28,
+        2
+      ]
+    }
+  ],
+  "input_digest": "c957dd82a1a74682b9e333f0151d8495d6c821d47f746a5fad8acafea8897b48",
+  "first_actions": [
+    0,
+    1,
+    1,
+    2,
+    1
+  ],
+  "lifetime_step": 1500,
+  "controller_updates": 300,
+  "canonical_continuity_violations": 0,
+  "receive_probability": 0.95
+}

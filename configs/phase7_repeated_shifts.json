@@ -1,0 +1,106 @@
+{
+  "output_dir": "results_revision/phase7/repeated_shifts",
+  "base": {
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "node_counts": [20],
+    "num_episodes": 60,
+    "num_steps_per_episode": 50,
+    "transaction_rate": 3,
+    "uniform_receive_probability": 0.95,
+    "network_profile": "N2_bursty_regime",
+    "adaptive_enabled": true,
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1",
+    "proposer_weighting": "F0",
+    "forced_proposals_enabled": true,
+    "learning_reward_mode": "proposed",
+    "use_enhanced_state": false,
+    "diagnostics_enabled": false,
+    "metric_version": "2.3"
+  },
+  "conditions": [
+    {
+      "id": "load_B1", "policy_mode": "heuristic",
+      "episode_schedule": {"segments": [
+        {"id":"low_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"high_1", "start_episode":15, "end_episode":29, "transaction_rate":12, "receive_probability":0.95},
+        {"id":"low_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"high_2", "start_episode":45, "end_episode":59, "transaction_rate":12, "receive_probability":0.95}
+      ]}
+    },
+    {
+      "id": "load_B3", "policy_mode": "ippo",
+      "episode_schedule": {"segments": [
+        {"id":"low_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"high_1", "start_episode":15, "end_episode":29, "transaction_rate":12, "receive_probability":0.95},
+        {"id":"low_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"high_2", "start_episode":45, "end_episode":59, "transaction_rate":12, "receive_probability":0.95}
+      ]}
+    },
+    {
+      "id": "load_B4", "policy_mode": "mappo",
+      "episode_schedule": {"segments": [
+        {"id":"low_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"high_1", "start_episode":15, "end_episode":29, "transaction_rate":12, "receive_probability":0.95},
+        {"id":"low_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"high_2", "start_episode":45, "end_episode":59, "transaction_rate":12, "receive_probability":0.95}
+      ]}
+    },
+    {
+      "id": "communication_B1", "policy_mode": "heuristic",
+      "episode_schedule": {"segments": [
+        {"id":"good_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_1", "start_episode":15, "end_episode":29, "transaction_rate":3, "receive_probability":0.50},
+        {"id":"good_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_2", "start_episode":45, "end_episode":59, "transaction_rate":3, "receive_probability":0.50}
+      ]}
+    },
+    {
+      "id": "communication_B3", "policy_mode": "ippo",
+      "episode_schedule": {"segments": [
+        {"id":"good_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_1", "start_episode":15, "end_episode":29, "transaction_rate":3, "receive_probability":0.50},
+        {"id":"good_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_2", "start_episode":45, "end_episode":59, "transaction_rate":3, "receive_probability":0.50}
+      ]}
+    },
+    {
+      "id": "communication_B4", "policy_mode": "mappo",
+      "episode_schedule": {"segments": [
+        {"id":"good_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_1", "start_episode":15, "end_episode":29, "transaction_rate":3, "receive_probability":0.50},
+        {"id":"good_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_2", "start_episode":45, "end_episode":59, "transaction_rate":3, "receive_probability":0.50}
+      ]}
+    },
+    {
+      "id": "combined_B1", "policy_mode": "heuristic",
+      "episode_schedule": {"segments": [
+        {"id":"good_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_1", "start_episode":15, "end_episode":29, "transaction_rate":12, "receive_probability":0.50},
+        {"id":"good_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_2", "start_episode":45, "end_episode":59, "transaction_rate":12, "receive_probability":0.50}
+      ]}
+    },
+    {
+      "id": "combined_B3", "policy_mode": "ippo",
+      "episode_schedule": {"segments": [
+        {"id":"good_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_1", "start_episode":15, "end_episode":29, "transaction_rate":12, "receive_probability":0.50},
+        {"id":"good_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_2", "start_episode":45, "end_episode":59, "transaction_rate":12, "receive_probability":0.50}
+      ]}
+    },
+    {
+      "id": "combined_B4", "policy_mode": "mappo",
+      "episode_schedule": {"segments": [
+        {"id":"good_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_1", "start_episode":15, "end_episode":29, "transaction_rate":12, "receive_probability":0.50},
+        {"id":"good_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_2", "start_episode":45, "end_episode":59, "transaction_rate":12, "receive_probability":0.50}
+      ]}
+    }
+  ]
+}

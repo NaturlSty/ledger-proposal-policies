@@ -1,0 +1,5 @@
+attack,fraction_percent,criterion_values,rule
+A1,30,"{""success"": 0.37679999999999997, ""liveness"": 0.9099999999999998}",success<=0.8*A0 or L5<=A0-0.10
+A2,,,success<=0.8*A0 or L5<=A0-0.10
+A3,50,"{""success"": 0.3932, ""liveness"": 0.9499999999999998}",success<=0.8*A0 or L5<=A0-0.10
+A5,30,"{""success"": 0.3928, ""liveness"": 0.971304347826087}",success<=0.8*A0 or L5<=A0-0.10

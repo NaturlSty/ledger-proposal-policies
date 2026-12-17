@@ -1,0 +1,28 @@
+{
+  "output_dir": "results_revision/phase7/scale",
+  "base": {
+    "seeds": [0, 1, 2, 3, 4],
+    "node_counts": [20, 50, 100],
+    "num_episodes": 30,
+    "num_steps_per_episode": 50,
+    "transaction_rate": 3,
+    "uniform_receive_probability": 0.95,
+    "network_profile": "N0_homogeneous_good",
+    "adaptive_enabled": true,
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1",
+    "proposer_weighting": "F0",
+    "forced_proposals_enabled": true,
+    "learning_reward_mode": "proposed",
+    "use_enhanced_state": false,
+    "diagnostics_enabled": false,
+    "metric_version": "2.3"
+  },
+  "conditions": [
+    {"id": "B1_heuristic", "policy_mode": "heuristic"},
+    {"id": "B3_IPPO_structured", "policy_mode": "ippo"},
+    {"id": "B4_MAPPO_structured", "policy_mode": "mappo"}
+  ]
+}

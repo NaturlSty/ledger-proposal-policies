@@ -1,0 +1,29 @@
+{
+  "version": "postreview-controls-1",
+  "output": "results_revision/postreview_controls_v1",
+  "development_seeds": [50,51,52,53,54],
+  "evaluation_seeds": [100,101,102,103,104,105,106,107,108,109],
+  "steps": 50,
+  "episodes": 30,
+  "stationary_n": [5,20],
+  "shift_n": 20,
+  "learners": ["ippo","mappo"],
+  "warmup_episodes": 15,
+  "window": 5,
+  "good": 0.95,
+  "poor": 0.50,
+  "heuristics": [
+    {"id":"p1","c":1},
+    {"id":"p2","c":2},
+    {"id":"p3","c":3},
+    {"id":"queue","c":1,"max_c":4},
+    {"id":"role_low","priority":1,"fallback_c":0.5},
+    {"id":"role_high","priority":2,"fallback_c":1}
+  ],
+  "stationary_source": "configs/phase10_local_baseline.json",
+  "dynamic_source": "configs/phase10_controller_sanity.json",
+  "bootstrap_samples": 20000,
+  "bootstrap_seed": 417,
+  "recovery_fraction": 0.9,
+  "recovery_streak": 3
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 2 experiment manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["git_commit", "timestamp", "config", "seed", "n", "episodes", "steps", "metric_version", "controller_version", "controller_success_signal", "code_version", "output_path"],
+  "properties": {
+    "git_commit": {"type": "string"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "config": {"type": ["object", "string"]},
+    "seed": {"type": "integer"},
+    "n": {"type": "integer", "minimum": 1},
+    "episodes": {"type": "integer", "minimum": 1},
+    "steps": {"type": "integer", "minimum": 1},
+    "metric_version": {"enum": ["2.0", "2.1", "2.2", "2.3"]},
+    "controller_version": {"enum": ["Controller-V1-legacy", "Controller-V1-fixed", "Controller-V2"]},
+    "controller_success_signal": {"enum": ["mechanism", "finalization"]},
+    "code_version": {"type": "string"},
+    "output_path": {"type": "string", "pattern": "results_revision"}
+  }
+}

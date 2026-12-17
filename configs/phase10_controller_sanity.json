@@ -1,0 +1,43 @@
+{
+  "output_dir": "results_revision/phase10/controller_sanity",
+  "base": {
+    "seeds": [0,1,2,3,4,5,6,7,8,9],
+    "node_counts": [20],
+    "num_episodes": 60,
+    "num_steps_per_episode": 50,
+    "transaction_rate": 3,
+    "uniform_receive_probability": 0.95,
+    "network_profile": "N2_bursty_regime",
+    "base_reward": 25,
+    "base_penalty": 1.5,
+    "inactivity_threshold": 12,
+    "decay_factor": 0.85,
+    "controller_version": "Controller-V1-fixed",
+    "controller_success_signal": "mechanism",
+    "proposal_threshold_alpha": 0.3333333333333333,
+    "proposer_semantics": "M1",
+    "proposer_weighting": "F0",
+    "forced_proposals_enabled": true,
+    "learning_reward_mode": "proposed",
+    "use_enhanced_state": false,
+    "diagnostics_enabled": false,
+    "metric_version": "2.3",
+    "code_version": "phase10",
+    "episode_schedule": {
+      "segments": [
+        {"id":"good_1", "start_episode":0, "end_episode":14, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_1", "start_episode":15, "end_episode":29, "transaction_rate":3, "receive_probability":0.50},
+        {"id":"good_2", "start_episode":30, "end_episode":44, "transaction_rate":3, "receive_probability":0.95},
+        {"id":"poor_2", "start_episode":45, "end_episode":59, "transaction_rate":3, "receive_probability":0.50}
+      ]
+    }
+  },
+  "conditions": [
+    {"id":"B1_ON", "policy_mode":"heuristic", "adaptive_enabled":true, "controller_treatment":"ON"},
+    {"id":"B1_OFF", "policy_mode":"heuristic", "adaptive_enabled":false, "controller_treatment":"OFF", "assert_controller_off_constant":true},
+    {"id":"B3_ON", "policy_mode":"ippo", "adaptive_enabled":true, "controller_treatment":"ON"},
+    {"id":"B3_OFF", "policy_mode":"ippo", "adaptive_enabled":false, "controller_treatment":"OFF", "assert_controller_off_constant":true},
+    {"id":"B4_ON", "policy_mode":"mappo", "adaptive_enabled":true, "controller_treatment":"ON"},
+    {"id":"B4_OFF", "policy_mode":"mappo", "adaptive_enabled":false, "controller_treatment":"OFF", "assert_controller_off_constant":true}
+  ]
+}
